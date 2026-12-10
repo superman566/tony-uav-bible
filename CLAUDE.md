@@ -32,7 +32,8 @@ docs/
 │       └── custom.css      # Collapse animation, keyed off documentElement's data-sidebar-collapsed
 ├── index.md                # Home page (layout: home, hero + features)
 ├── uav/                    # UAV notes section
-└── ai-yolo/                 # AI / computer vision (YOLO) notes section
+├── ai-yolo/                 # AI / computer vision (YOLO) notes section
+└── ai-wildfire/             # AI wildfire (forest fire occurrence prediction) notes section
 
 .github/workflows/deploy.yml  # CI: build → upload artifact → deploy to GitHub Pages
 ```
@@ -40,6 +41,8 @@ docs/
 **Sidebar collapse mechanism** (spans 3 files, not obvious from any single one): `SidebarToggle.vue` toggles `document.documentElement.dataset.sidebarCollapsed` and saves the choice to `localStorage`; `custom.css` has the actual show/hide + width transition rules keyed off that `data-sidebar-collapsed` attribute; `theme/index.ts` is just what mounts the toggle button into the default theme's sidebar slot. If the collapse button stops animating correctly, check all three.
 
 **Adding a new note section:** create a folder under `docs/`, add `.md` files, then register both the `nav` entry and the `sidebar` entries for that path prefix in `docs/.vitepress/config.ts` (`themeConfig.sidebar` is keyed by URL prefix, e.g. `'/ai-yolo/'`) — a page not listed in `sidebar` is reachable but won't show up in navigation.
+
+**"AI" umbrella section:** `ai-yolo/` and `ai-wildfire/` sit side by side under one "AI" nav dropdown. Both URL prefixes point to the same `aiSidebar` constant at the top of `config.ts`, so add new AI pages there (not in a per-prefix sidebar entry). A new AI subsection = new folder + a new group in `aiSidebar` + a dropdown item under the `AI` nav entry.
 
 ## Content Style
 
