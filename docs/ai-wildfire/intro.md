@@ -7,5 +7,6 @@
 ## 内容规划
 
 - [加拿大森林火险系统（CFFDRS）](/ai-wildfire/cffdrs)
+- [森林火灾预测的机器学习算法](/ai-wildfire/ml-algorithms)
 
 持续更新中...

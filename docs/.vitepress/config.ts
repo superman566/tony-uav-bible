@@ -38,6 +38,7 @@ const aiSidebar: DefaultTheme.SidebarItem[] = [
 		items: [
 			{ text: '简介', link: '/ai-wildfire/intro' },
 			{ text: '加拿大森林火险系统（CFFDRS）', link: '/ai-wildfire/cffdrs' },
+			{ text: '森林火灾预测的机器学习算法', link: '/ai-wildfire/ml-algorithms' },
 		],
 	},
 ];
